@@ -1,0 +1,48 @@
+{
+  "_comment": "box index (in billets_01.boxes.json) -> [text in the box, written upside down]",
+  "0": [
+    "42",
+    false
+  ],
+  "1": [
+    "325190",
+    false
+  ],
+  "2": [
+    "32",
+    false
+  ],
+  "3": [
+    "325025",
+    false
+  ],
+  "4": [
+    "325025",
+    false
+  ],
+  "5": [
+    "3250423250",
+    false
+  ],
+  "6": [
+    "325030",
+    true
+  ],
+  "7": [
+    "325030",
+    false
+  ],
+  "9": [
+    "325",
+    false
+  ],
+  "10": [
+    "325025",
+    false
+  ],
+  "11": [
+    "3250",
+    false
+  ],
+  "_split": "test"
+}

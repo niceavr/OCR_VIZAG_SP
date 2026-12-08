@@ -1,0 +1,23 @@
+03 Dec 20:39 0. cutting numbers (photos already cut are skipped)
+03 Dec 20:40    strips: 320
+03 Dec 20:40 1. old model on train7_chalk test photos
+train7_chalk   44 photos  app right   31 (70%)
+total      44 photos  app right   31 (70%)
+test   127 numbers   boxes you drew:  94%   app on whole photo:  87%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  89%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+03 Dec 20:59 2. training on train7_chalk + real photos, 1000 steps
+[start] synthetic: 67% exact, 82% digits | real: 94% exact, 97% digits
+[step 500] synthetic: 59% exact, 77% digits | real: 93% exact, 97% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 65% exact, 80% digits | real: 93% exact, 97% digits
+  saved chalk_digits.pth
+03 Dec 21:36 3. new model on train7_chalk test photos
+train7_chalk   44 photos  app right   32 (73%)
+total      44 photos  app right   32 (73%)
+03 Dec 21:39 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  94%   app on whole photo:  88%
+train  431 numbers   boxes you drew:  94%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+03 Dec 21:55    real photos 87% -> 88%: new model kept
+03 Dec 21:55 train7_chalk DONE

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\ocr_sp\training\image_sets.py", line 135, in <module>
+    torch.set_num_threads(2)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ocr_sp\training\image_sets.py", line 60, in prep
+    for i, (path, label, split) in enumerate(photos(split), 1):
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ocr_sp\training\image_sets.py", line 39, in photos
+    if split and row["split"] != split:
+                 ~~~^^^^^^^^^
+KeyError: 'split'

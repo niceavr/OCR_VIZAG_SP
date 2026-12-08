@@ -1,0 +1,16 @@
+{
+  "_comment": "box index (in .boxes.json) -> [text in the box, written upside down]",
+  "_split": "test",
+  "0": [
+    "2517350",
+    false
+  ],
+  "2": [
+    "2517350",
+    false
+  ],
+  "3": [
+    "251735",
+    false
+  ]
+}

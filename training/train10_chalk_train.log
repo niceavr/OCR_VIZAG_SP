@@ -1,0 +1,17 @@
+images/ strips: 755 for training, 184 for testing
+real strips: 3729 for training, 381 for testing
+[start] synthetic: 65% exact, 80% digits | real: 93% exact, 97% digits | images test: 76% exact, 96% digits
+step 100/1000  loss 0.139  2.37s/step
+step 200/1000  loss 0.139  2.41s/step
+step 300/1000  loss 0.149  2.47s/step
+step 400/1000  loss 0.116  2.57s/step
+step 500/1000  loss 0.117  2.60s/step
+[step 500] synthetic: 62% exact, 82% digits | real: 91% exact, 96% digits | images test: 99% exact, 100% digits
+  saved chalk_digits.pth
+step 600/1000  loss 0.116  2.70s/step
+step 700/1000  loss 0.109  2.90s/step
+step 800/1000  loss 0.110  3.29s/step
+step 900/1000  loss 0.097  3.63s/step
+step 1000/1000  loss 0.106  4.16s/step
+[step 1000] synthetic: 68% exact, 85% digits | real: 94% exact, 98% digits | images test: 100% exact, 100% digits
+  saved chalk_digits.pth

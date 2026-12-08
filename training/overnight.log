@@ -1,0 +1,9 @@
+01 Dec 19:09 0. turning font digits into chalk handwriting (train2,5,6,7,8)
+train2 -> train2_chalk: 935 written, 65 skipped (digits not found)
+train5 -> train5_chalk: 989 written, 11 skipped (digits not found)
+train6 -> train6_chalk: 1000 written, 0 skipped (digits not found)
+train7 -> train7_chalk: 999 written, 1 skipped (digits not found)
+train8 -> train8_chalk: 908 written, 92 skipped (digits not found)
+02 Dec 10:05 1. cutting numbers from all folders
+02 Dec 17:37    strips:     398 train1     696 train2_chalk    1523 train3     432 train4     738 train5_chalk     736 train6_chalk     306 train7_chalk     240 train8_chalk 
+02 Dec 17:37 2. testing the train3+train4 model on every folder's test photos

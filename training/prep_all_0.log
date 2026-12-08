@@ -1,0 +1,19 @@
+C:\Users\NICE\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\torch\ao\nn\quantized\dynamic\modules\rnn.py:162: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\quantized\Quantizer.cpp:116.)
+  w_ih = torch.quantize_per_tensor(
+200 photos, 74 kept, 26 dropped
+800 photos, 197 kept, 203 dropped
+1000 photos, 288 kept, 212 dropped
+1200 photos, 383 kept, 217 dropped
+1400 photos, 475 kept, 225 dropped
+4000 photos, 566 kept, 455 dropped
+4200 photos, 658 kept, 463 dropped
+4400 photos, 752 kept, 469 dropped
+4600 photos, 852 kept, 469 dropped
+4800 photos, 946 kept, 475 dropped
+5000 photos, 1041 kept, 480 dropped
+5200 photos, 1135 kept, 486 dropped
+5400 photos, 1230 kept, 491 dropped
+5600 photos, 1307 kept, 500 dropped
+6000 photos, 1380 kept, 509 dropped
+6600 photos, 1492 kept, 532 dropped
+done: 1567 strips saved in D:\ocr_sp\training\image_strips, 557 photos dropped (box not found or cut)

@@ -1,2 +1,5 @@
 hand_landmarker.task
 __pycache__/
+
+# Public MNIST/EMNIST data: train_chalk.py downloads it again (files over GitHub 100 MB limit)
+training/mnist/

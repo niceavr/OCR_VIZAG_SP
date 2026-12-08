@@ -1,0 +1,55 @@
+200 photos, 48 kept, 2 dropped
+400 photos, 96 kept, 4 dropped
+600 photos, 145 kept, 5 dropped
+800 photos, 193 kept, 7 dropped
+1000 photos, 240 kept, 10 dropped
+1200 photos, 285 kept, 15 dropped
+1400 photos, 332 kept, 18 dropped
+1600 photos, 378 kept, 22 dropped
+2000 photos, 435 kept, 65 dropped
+2200 photos, 461 kept, 89 dropped
+2400 photos, 480 kept, 120 dropped
+Traceback (most recent call last):
+  File "D:\ocr_sp\training\image_sets.py", line 135, in <module>
+    torch.set_num_threads(2)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ocr_sp\training\image_sets.py", line 60, in prep
+    for i, (path, label, split) in enumerate(photos(split), 1):
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ocr_sp\training\image_sets.py", line 39, in photos
+    if split and row["split"] != split:
+                 ~~~^^^^^^^^^
+KeyError: 'split'
+Traceback (most recent call last):
+  File "D:\ocr_sp\training\image_sets.py", line 135, in <module>
+    torch.set_num_threads(2)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ocr_sp\training\image_sets.py", line 60, in prep
+    for i, (path, label, split) in enumerate(photos(split), 1):
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ocr_sp\training\image_sets.py", line 39, in photos
+    if split and row["split"] != split:
+                 ~~~^^^^^^^^^
+KeyError: 'split'
+Traceback (most recent call last):
+  File "D:\ocr_sp\training\image_sets.py", line 135, in <module>
+    torch.set_num_threads(2)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ocr_sp\training\image_sets.py", line 60, in prep
+    for i, (path, label, split) in enumerate(photos(split), 1):
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ocr_sp\training\image_sets.py", line 39, in photos
+    if split and row["split"] != split:
+                 ~~~^^^^^^^^^
+KeyError: 'split'
+Traceback (most recent call last):
+  File "D:\ocr_sp\training\image_sets.py", line 135, in <module>
+    torch.set_num_threads(2)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ocr_sp\training\image_sets.py", line 60, in prep
+    for i, (path, label, split) in enumerate(photos(split), 1):
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ocr_sp\training\image_sets.py", line 39, in photos
+    if split and row["split"] != split:
+                 ~~~^^^^^^^^^
+KeyError: 'split'

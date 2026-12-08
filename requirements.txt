@@ -1,0 +1,4 @@
+anthropic>=2.8
+opencv-python
+pydantic
+numpy

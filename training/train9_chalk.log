@@ -1,0 +1,47 @@
+04 Dec 10:43 0. cutting numbers (photos already cut are skipped)
+04 Dec 11:06    strips: 732
+04 Dec 11:06 1. old model on train9_chalk test photos
+train9_chalk  100 photos  app right   56 (56%)
+total     100 photos  app right   56 (56%)
+test   127 numbers   boxes you drew:  94%   app on whole photo:  88%
+train  431 numbers   boxes you drew:  94%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+04 Dec 11:45 2. training on train9_chalk + real photos, 1000 steps
+[start] synthetic: 65% exact, 80% digits | real: 93% exact, 97% digits
+[step 500] synthetic: 63% exact, 81% digits | real: 92% exact, 97% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 70% exact, 84% digits | real: 94% exact, 97% digits
+  saved chalk_digits.pth
+04 Dec 12:35 3. new model on train9_chalk test photos
+train9_chalk  100 photos  app right   70 (70%)
+total     100 photos  app right   70 (70%)
+04 Dec 12:40 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  94%   app on whole photo:  86%
+train  431 numbers   boxes you drew:  95%   app on whole photo:  87%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+04 Dec 13:02    real photos got worse (88% -> 86%): old model put back
+04 Dec 13:02 train9_chalk DONE
+05 Dec 18:11 RERUN with the new photos (5 Dec)
+05 Dec 18:11 0. cutting numbers (photos already cut are skipped)
+05 Dec 18:38    strips: 743
+05 Dec 18:38 1. old model on train9_chalk test photos
+train9_chalk  100 photos  app right   47 (47%)
+total     100 photos  app right   47 (47%)
+test   127 numbers   boxes you drew:  94%   app on whole photo:  88%
+train  431 numbers   boxes you drew:  94%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+05 Dec 19:00 2. training on train9_chalk + real photos, 1000 steps
+[start] synthetic: 65% exact, 80% digits | real: 93% exact, 97% digits
+[step 500] synthetic: 64% exact, 83% digits | real: 94% exact, 98% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 67% exact, 83% digits | real: 95% exact, 99% digits
+  saved chalk_digits.pth
+05 Dec 19:38 3. new model on train9_chalk test photos
+train9_chalk  100 photos  app right   96 (96%)
+total     100 photos  app right   96 (96%)
+05 Dec 19:44 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  94%   app on whole photo:  81%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+05 Dec 20:00    real photos got worse (88% -> 81%): old model put back
+05 Dec 20:00 train9_chalk DONE

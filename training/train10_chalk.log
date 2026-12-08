@@ -1,0 +1,39 @@
+04 Dec 17:35 0. cutting numbers (photos already cut are skipped)
+04 Dec 18:23 0. cutting numbers (photos already cut are skipped)
+04 Dec 18:34 0. cutting numbers (photos already cut are skipped)
+04 Dec 19:09    strips: 755
+04 Dec 19:09 1. old model on train10_chalk test photos
+05 Dec 09:34 RESTART (5 Dec)
+05 Dec 09:34 0. cutting numbers (photos already cut are skipped)
+05 Dec 09:35    strips: 755
+05 Dec 09:35 1. old model on train10_chalk test photos
+train10_chalk  200 photos  app right  115 (57%)
+total     200 photos  app right  115 (57%)
+test   127 numbers   boxes you drew:  94%   app on whole photo:  88%
+train  431 numbers   boxes you drew:  94%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+05 Dec 10:12 2. training on train10_chalk + real photos, 1000 steps
+[start] synthetic: 65% exact, 80% digits | real: 93% exact, 97% digits | images test: 76% exact, 96% digits
+[step 500] synthetic: 62% exact, 82% digits | real: 91% exact, 96% digits | images test: 99% exact, 100% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 68% exact, 85% digits | real: 94% exact, 98% digits | images test: 100% exact, 100% digits
+  saved chalk_digits.pth
+05 Dec 11:24 3. new model on train10_chalk test photos
+train10_chalk  200 photos  app right  189 (94%)
+total     200 photos  app right  189 (94%)
+05 Dec 12:08 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  96%   app on whole photo:  87%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  87%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+05 Dec 12:25    real photos got worse (88% -> 87%): old model put back
+05 Dec 12:25 train10_chalk DONE
+05 Dec 17:06    (5 Dec: training finished 12:25, run was stopped; continuing from step 3)
+05 Dec 17:06 3. new model on train10_chalk test photos
+train10_chalk  200 photos  app right  115 (57%)
+total     200 photos  app right  115 (57%)
+05 Dec 17:31 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  94%   app on whole photo:  88%
+train  431 numbers   boxes you drew:  94%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+05 Dec 18:11    real photos 88% -> 88%: new model kept
+05 Dec 18:11 train10_chalk DONE

@@ -1,0 +1,36 @@
+{
+  "_comment": "box index (in .boxes.json) -> [text in the box, written upside down]",
+  "_split": "train",
+  "0": [
+    "25173502517350",
+    false
+  ],
+  "5": [
+    "2517354",
+    false
+  ],
+  "7": [
+    "2517354",
+    false
+  ],
+  "9": [
+    "2517354",
+    false
+  ],
+  "11": [
+    "2517344",
+    false
+  ],
+  "12": [
+    "2517344",
+    false
+  ],
+  "14": [
+    "2517344",
+    false
+  ],
+  "16": [
+    "2517344",
+    false
+  ]
+}

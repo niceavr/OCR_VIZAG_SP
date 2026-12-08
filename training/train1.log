@@ -1,0 +1,18 @@
+03 Dec 11:25 1. old model on train1 test photos
+train1    100 photos  app right   44 (44%)
+total     100 photos  app right   44 (44%)
+03 Dec 11:33 2. training on train1 (398 strips) + real photos, 1000 steps
+[start] synthetic: 65% exact, 78% digits | real: 93% exact, 98% digits
+[step 500] synthetic: 63% exact, 79% digits | real: 91% exact, 96% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 68% exact, 82% digits | real: 95% exact, 98% digits
+  saved chalk_digits.pth
+03 Dec 12:22 3. new model on train1 test photos
+train1    100 photos  app right   45 (45%)
+total     100 photos  app right   45 (45%)
+03 Dec 12:30 4. new model on the real labelled photos (before: test 87% / train 88% app)
+test   127 numbers   boxes you drew:  94%   app on whole photo:  83%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  87%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+03 Dec 12:51 TRAIN1 DONE
+03 Dec 12:51 real photos got worse (87% -> 83%): old model put back

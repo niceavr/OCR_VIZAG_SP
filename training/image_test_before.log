@@ -1,0 +1,10 @@
+Loading EasyOCR model...
+100 photos, 56% right so far
+200 photos, 59% right so far
+300 photos, 57% right so far
+400 photos, 57% right so far
+500 photos, 53% right so far
+600 photos, 51% right so far
+skipping train5: same photos as an earlier folder
+test: 600 photos, app right on 307 (51%)
+missed numbers listed in D:\ocr_sp\training\image_misses_test.txt

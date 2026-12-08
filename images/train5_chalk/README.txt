@@ -1,0 +1,3 @@
+Chalk-handwriting version of ../train5 made by training/chalkify.py: font digits rubbed out and rewritten with handwritten MNIST/EMNIST digits drawn as chalk.
+
+1,000 synthetic NIGHTTIME billet chalk-digit images. 800 train, 100 validation, 100 test. Includes dark factory backgrounds, warm/cool LED or sodium-like spotlights, low exposure, shadows, sensor noise, chalk texture and varied blur. labels.csv contains the exact six-digit ID. Styles are font-based handwriting-like simulations, NOT photos from 1,000 actual people. Fine-tune and test on real labeled night-shift camera images before production use.

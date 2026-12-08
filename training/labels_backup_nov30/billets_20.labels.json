@@ -1,0 +1,8 @@
+{
+  "_comment": "box index (in .boxes.json) -> [text in the box, written upside down]",
+  "_split": "train",
+  "12": [
+    "13065",
+    false
+  ]
+}

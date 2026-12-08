@@ -1,0 +1,21 @@
+images/ strips: 1955 for training, 0 for testing
+real strips: 4745 for training, 381 for testing
+[start] synthetic: 65% exact, 78% digits | real: 93% exact, 98% digits
+step 100/1500  loss 0.186  3.02s/step
+step 200/1500  loss 0.174  2.92s/step
+step 300/1500  loss 0.178  2.85s/step
+step 400/1500  loss 0.167  2.92s/step
+step 500/1500  loss 0.167  2.95s/step
+[step 500] synthetic: 57% exact, 78% digits | real: 91% exact, 96% digits
+step 600/1500  loss 0.160  3.03s/step
+step 700/1500  loss 0.156  3.04s/step
+step 800/1500  loss 0.142  3.08s/step
+step 900/1500  loss 0.130  3.08s/step
+step 1000/1500  loss 0.132  3.05s/step
+[step 1000] synthetic: 66% exact, 81% digits | real: 93% exact, 97% digits
+step 1100/1500  loss 0.123  3.00s/step
+step 1200/1500  loss 0.121  2.94s/step
+step 1300/1500  loss 0.122  2.89s/step
+step 1400/1500  loss 0.103  2.84s/step
+step 1500/1500  loss 0.106  2.80s/step
+[step 1500] synthetic: 67% exact, 82% digits | real: 93% exact, 97% digits

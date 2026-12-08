@@ -1,0 +1,3 @@
+test   127 numbers   boxes you drew:  94%   app on whole photo:  81%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt

@@ -1,0 +1,4 @@
+images\train9_chalk\test\images\billet_0754.jpg  real 5386205  app 5029825
+images\train9_chalk\test\images\billet_0179.jpg  real 19735  app 9735
+images\train9_chalk\test\images\billet_0130.jpg  real 1558  app 8951
+images\train9_chalk\test\images\billet_0921.jpg  real 68152604  app 70925789

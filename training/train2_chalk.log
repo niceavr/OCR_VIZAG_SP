@@ -1,0 +1,24 @@
+03 Dec 12:51 0. cutting numbers (photos already cut are skipped)
+03 Dec 12:52    strips: 696
+03 Dec 12:52 1. old model on train2_chalk test photos
+train2_chalk   93 photos  app right   65 (70%)
+total      93 photos  app right   65 (70%)
+test   127 numbers   boxes you drew:  95%   app on whole photo:  87%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  88%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+03 Dec 13:12 2. training on train2_chalk + real photos, 1000 steps
+[start] synthetic: 65% exact, 78% digits | real: 93% exact, 98% digits
+[step 500] synthetic: 61% exact, 75% digits | real: 92% exact, 97% digits
+  saved chalk_digits.pth
+[step 1000] synthetic: 68% exact, 84% digits | real: 95% exact, 98% digits
+  saved chalk_digits.pth
+03 Dec 13:49 3. new model on train2_chalk test photos
+train2_chalk   93 photos  app right   68 (73%)
+total      93 photos  app right   68 (73%)
+03 Dec 13:54 4. new model on the real labelled photos
+test   127 numbers   boxes you drew:  94%   app on whole photo:  86%
+train  431 numbers   boxes you drew:  96%   app on whole photo:  85%
+numbers the app missed are listed in D:\ocr_sp\training\test_misses.txt
+03 Dec 14:09    real photos got worse (87% -> 86%): old model put back
+03 Dec 14:09 train2_chalk DONE
+03 Dec 15:29 ALL FOLDERS DONE
