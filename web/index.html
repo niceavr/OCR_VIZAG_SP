@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Heat Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06070b; --panel: rgba(18, 22, 34, .72); --panel2: rgba(28, 33, 50, .6);
+    --line: rgba(255, 183, 3, .16); --ink: #f5f1e6; --muted: #9aa3b5;
+    --gold: #ffb703; --gold2: #ffe08a; --fire: #ff6b00; --ember: #ff3d00;
+    --cyan: #00d4ff; --green: #22c55e; --red: #ef4444; --violet: #8b5cf6; --pink: #ff4d9d;
+    --title: "Cinzel", Georgia, serif; --num: "Rajdhani", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg);
+    background-image:
+      radial-gradient(1200px 500px at 50% -120px, rgba(255, 107, 0, .22), transparent 70%),
+      radial-gradient(900px 600px at 100% 100%, rgba(0, 212, 255, .08), transparent 70%),
+      radial-gradient(800px 600px at 0% 60%, rgba(139, 92, 246, .08), transparent 70%);
+    background-attachment: fixed; min-height: 100vh; overflow-x: hidden;
+  }
+  #embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  header, main, footer { position: relative; z-index: 1; }
+
+  /* ---------- Hero ---------- */
+  header { padding: 34px 20px 46px; text-align: center; overflow: hidden;
+           border-bottom: 1px solid var(--line);
+           background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,0)),
+                       radial-gradient(70% 120% at 50% 120%, rgba(255, 90, 0, .45), transparent 60%); }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+           background: linear-gradient(90deg, transparent, var(--fire), var(--gold2), var(--fire), transparent);
+           box-shadow: 0 0 24px var(--fire); }
+  .kicker { font-family: var(--num); letter-spacing: 6px; font-size: 13px; color: var(--gold); opacity: .9; }
+  .kicker::before, .kicker::after { content: "✦"; margin: 0 12px; color: var(--fire); }
+  h1 { font-family: var(--title); font-weight: 900; margin: 10px 0 6px; line-height: 1.08;
+       font-size: clamp(28px, 5.2vw, 62px); letter-spacing: 2px;
+       background: linear-gradient(100deg, #8a5a00 0%, var(--gold) 25%, #fff6d5 45%, var(--gold) 60%, #b36b00 100%);
+       background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+       animation: shine 6s linear infinite; filter: drop-shadow(0 4px 18px rgba(255, 140, 0, .45)); }
+  @keyframes shine { to { background-position: -250% 0; } }
+  .sub { font-family: var(--title); color: #ffd9a3; font-size: clamp(13px, 1.6vw, 18px); letter-spacing: 3px; }
+  .hero-bar { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .pill { font-family: var(--num); font-weight: 600; letter-spacing: 1px; font-size: 14px; padding: 7px 14px;
+          border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); backdrop-filter: blur(6px); }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block;
+              margin-right: 7px; box-shadow: 0 0 10px var(--green); animation: pulse 1.3s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 10px 16px 40px; }
+
+  /* ---------- Section titles ---------- */
+  h2 { font-family: var(--title); font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); letter-spacing: 2px;
+       margin: 42px 0 16px; display: flex; align-items: center; gap: 14px; color: var(--gold2);
+       text-shadow: 0 0 18px rgba(255, 160, 0, .35); }
+  h2 .rn { font-size: 14px; color: var(--fire); border: 1px solid var(--fire); border-radius: 6px; padding: 2px 8px;
+           box-shadow: 0 0 12px rgba(255, 107, 0, .4) inset; }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); opacity: .5; }
+
+  .glass { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(10px);
+           box-shadow: 0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04); }
+
+  /* ---------- KPIs ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 26px; }
+  .kpi { padding: 18px; position: relative; overflow: hidden; border-top: 3px solid var(--a); }
+  .kpi::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 160px; height: 160px;
+                 background: radial-gradient(circle, var(--a), transparent 65%); opacity: .25; }
+  .kpi .lbl { font-family: var(--num); letter-spacing: 2px; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-family: var(--num); font-weight: 700; font-size: 46px; line-height: 1.1; margin-top: 6px;
+              color: #fff; text-shadow: 0 0 22px var(--a); }
+  .kpi .ico { position: absolute; right: 16px; top: 16px; font-size: 26px; filter: drop-shadow(0 0 8px var(--a)); }
+
+  /* ---------- Camera console ---------- */
+  .console { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px; }
+  .group-lbl { grid-column: 1 / -1; display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--num);
+               font-weight: 600; letter-spacing: 2px; font-size: 13px; color: var(--muted); }
+  .group-lbl span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+               margin-right: 8px; vertical-align: -1px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .feed { background: #05070c; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.08);
+          transition: border-color .3s, box-shadow .3s; position: relative; }
+  .feed.hot  { border-color: var(--green); box-shadow: 0 0 22px rgba(34,197,94,.45); }
+  .feed.warn { border-color: var(--red);   box-shadow: 0 0 22px rgba(239,68,68,.55); }
+  .feed-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px;
+            font-family: var(--num); font-weight: 600; letter-spacing: 1px; font-size: 14px; color: #cbd5e1;
+            background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent), transparent); }
+  .feed-h b { color: #fff; }
+  .rec { color: var(--red); font-weight: 700; animation: pulse 1s infinite; flex: none; }
+  .feed canvas, .feed img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  .feed-f { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; font-family: var(--num);
+            font-size: 13px; color: var(--muted); letter-spacing: .5px; }
+  .feed-f b { color: var(--gold2); }
+
+  /* ---------- Data flow ---------- */
+  .flow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; padding: 26px 14px; position: relative; }
+  .flow::before { content: ""; position: absolute; left: 7%; right: 7%; top: 58px; height: 4px; border-radius: 2px;
+                  background: linear-gradient(90deg, var(--fire), var(--gold2), var(--cyan), var(--violet), var(--fire));
+                  background-size: 200% 100%; animation: flowline 3s linear infinite; box-shadow: 0 0 14px rgba(255,140,0,.6); }
+  @keyframes flowline { to { background-position: -200% 0; } }
+  .step { text-align: center; position: relative; padding: 0 4px; }
+  .step .node { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+                font-size: 26px; background: radial-gradient(circle at 35% 30%, #2a3147, #0b0e17);
+                border: 2px solid var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
+                transition: transform .35s, box-shadow .35s; position: relative; z-index: 1; }
+  .step .n { font-family: var(--num); font-weight: 700; color: var(--c); font-size: 13px; margin-top: 10px; letter-spacing: 2px; }
+  .step .t { font-size: 13px; font-weight: 600; margin-top: 2px; color: #e5e7eb; }
+  .step.active .node { transform: scale(1.22); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent), 0 0 40px var(--c); }
+
+  /* ---------- Conveyor ---------- */
+  .line-card { padding: 20px; }
+  .conveyor { position: relative; height: 140px; }
+  .zone { position: absolute; top: 0; height: 92px; border-radius: 12px; display: flex; justify-content: center;
+          padding-top: 8px; font-family: var(--num); font-weight: 700; letter-spacing: 1px; font-size: 13px; }
+  .z-cam { background: rgba(255,183,3,.08); border: 1px dashed var(--gold); color: var(--gold2); }
+  .z-cam2 { background: rgba(0,212,255,.08); border: 1px dashed var(--cyan); color: #9beeff; }
+  .z-ocr { background: rgba(139,92,246,.1); border: 1px dashed var(--violet); color: #c4b5fd; }
+  .z-fur { border: 1px solid var(--ember); color: #ffd0b0;
+           background: radial-gradient(80% 120% at 50% 110%, rgba(255,90,0,.6), rgba(120,20,0,.25) 60%, transparent);
+           animation: flicker 1.8s infinite alternate; }
+  @keyframes flicker { 50% { box-shadow: 0 0 26px rgba(255,90,0,.55); } }
+  .belt { position: absolute; left: 0; right: 0; top: 98px; height: 14px; border-radius: 7px;
+          background: repeating-linear-gradient(90deg, #2b3140 0 14px, #5b6478 14px 22px);
+          animation: belt .8s linear infinite; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+  @keyframes belt { to { background-position: 22px 0; } }
+  .bloom { position: absolute; top: 66px; width: 96px; height: 30px; border-radius: 5px;
+           background: linear-gradient(180deg, #a3acbd, #4b5363); color: #fff; font-family: var(--num); font-weight: 700;
+           font-size: 13px; display: grid; place-items: center; transition: left 1s cubic-bezier(.5,0,.3,1); }
+  .bloom.ok  { box-shadow: 0 0 0 2px var(--green), 0 0 18px var(--green); }
+  .bloom.bad { box-shadow: 0 0 0 2px var(--red), 0 0 18px var(--red); }
+  .dir { text-align: center; font-family: var(--num); letter-spacing: 2px; color: var(--gold2); font-size: 14px; margin-top: 6px; }
+
+  /* ---------- Furnaces ---------- */
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
+  .furnace { border-radius: 18px; padding: 18px; position: relative; overflow: hidden; border: 1px solid rgba(255,120,40,.5);
+             background: radial-gradient(120% 90% at 50% 120%, #ff7a00 0%, #c2280a 35%, #3a0a05 70%, #12060a 100%);
+             box-shadow: 0 0 40px rgba(255,80,0,.35); }
+  .furnace::after { content: ""; position: absolute; inset: 0;
+             background: radial-gradient(60% 40% at 50% 100%, rgba(255,220,120,.35), transparent); animation: flicker2 2.2s infinite alternate; }
+  @keyframes flicker2 { 50% { opacity: .4; } }
+  .furnace > * { position: relative; z-index: 1; }
+  .furnace .fn { font-family: var(--title); font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+  .furnace .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .gate { background: rgba(0,0,0,.35); border: 1px solid rgba(255,200,120,.3); border-radius: 12px; padding: 10px;
+          text-align: center; font-family: var(--num); letter-spacing: 1px; }
+  .gate b { display: block; font-size: 38px; color: #fff; text-shadow: 0 0 16px #ffb703; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-family: var(--num); font-weight: 700;
+           font-size: 12px; letter-spacing: 1px; }
+  .b-green  { background: rgba(34,197,94,.15);  color: #4ade80; border: 1px solid rgba(34,197,94,.5); }
+  .b-red    { background: rgba(239,68,68,.15);  color: #f87171; border: 1px solid rgba(239,68,68,.5); }
+  .b-orange { background: rgba(255,183,3,.15);  color: #ffd166; border: 1px solid rgba(255,183,3,.5); }
+  .b-purple { background: rgba(139,92,246,.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,.5); }
+
+  .card { padding: 18px; }
+  .card h3 { margin: 0 0 14px; font-family: var(--title); font-weight: 800; letter-spacing: 1px; font-size: 16px; color: var(--gold2); }
+  .health { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cam { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; background: var(--panel2);
+         border-left: 3px solid var(--c); font-size: 13px; }
+  .cam b { font-family: var(--num); letter-spacing: 1px; font-size: 15px; }
+  .cam small { color: var(--muted); }
+
+  /* ---------- Table / review / alarms ---------- */
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-family: var(--num); letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold);
+       font-size: 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.05); }
+  tr:hover td { background: rgba(255,183,3,.05); }
+  .hnum { font-family: var(--num); font-weight: 700; font-size: 16px; letter-spacing: 1px; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); width: 70px; display: inline-block;
+         vertical-align: middle; margin-right: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; box-shadow: 0 0 8px currentColor; }
+  .search input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 12px;
+                  background: rgba(0,0,0,.4); color: var(--ink); font-size: 14px; outline: none; }
+  .search input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,183,3,.15); }
+  .tbl-wrap { overflow-x: auto; }
+
+  .review { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; margin-bottom: 8px;
+            background: var(--panel2); border: 1px solid rgba(239,68,68,.3); }
+  .review .hn { font-family: "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: 18px;
+                background: #3b4150; color: #f5f5f0; padding: 4px 10px; border-radius: 6px; }
+  .btn { border: 0; border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; color: #fff; }
+  .btn-g { background: linear-gradient(180deg, #22c55e, #15803d); box-shadow: 0 0 12px rgba(34,197,94,.4); }
+  .btn-r { background: linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 0 12px rgba(239,68,68,.4); }
+  .empty { color: var(--muted); font-size: 13px; }
+
+  .alarm { display: flex; gap: 10px; padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; background: var(--panel2); }
+  .al-c { border-left: 4px solid var(--red); } .al-w { border-left: 4px solid var(--gold); } .al-i { border-left: 4px solid var(--cyan); }
+  .alarm small { color: var(--muted); display: block; }
+
+  /* ---------- Scope ---------- */
+  .scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .sc { display: flex; gap: 12px; align-items: center; padding: 14px; font-size: 14px; border-radius: 14px; }
+  .sc span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+             font-family: var(--num); font-weight: 700; color: #111; background: var(--c); box-shadow: 0 0 14px var(--c); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px; font-family: var(--num); letter-spacing: 1px; }
+  footer b { color: var(--gold); }
+
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .console { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: repeat(4, 1fr); row-gap: 26px; }
+    .flow::before { display: none; }
+    .grid4 { grid-template-columns: 1fr 1fr; } .grid4 > .card { grid-column: 1 / -1; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .console, .grid4 { grid-template-columns: 1fr; }
+    .health { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .conveyor { transform: scale(.55); transform-origin: left top; width: 182%; height: 80px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+
+<header>
+  <div class="kicker">STEEL MELT SHOP · REHEATING FURNACE LINE</div>
+  <h1>BLOOM HEAT NUMBER OCR<br>&amp; FURNACE ENTRY TRACKING</h1>
+  <div class="sub">Every Bloom · Every Heat · Every Gate — Tracked</div>
+  <div class="hero-bar">
+    <span class="pill"><span class="live-dot"></span>PLC CONNECTED</span>
+    <span class="pill">📷 6 CAMERAS ONLINE</span>
+    <span class="pill">🗄️ HEAT DB SYNCED</span>
+    <span class="pill" id="clock"></span>
+  </div>
+</header>
+
+<main>
+  <div class="kpis">
+    <div class="kpi glass" style="--a:#00d4ff"><div class="ico">📷</div><div class="lbl">Blooms Scanned</div><div class="val" id="kScanned">0</div></div>
+    <div class="kpi glass" style="--a:#22c55e"><div class="ico">✅</div><div class="lbl">Heat Matched</div><div class="val" id="kMatched">0</div></div>
+    <div class="kpi glass" style="--a:#ffb703"><div class="ico">🧑‍💻</div><div class="lbl">Pending Review</div><div class="val" id="kReview">0</div></div>
+    <div class="kpi glass" style="--a:#ef4444"><div class="ico">🔔</div><div class="lbl">Active Alarms</div><div class="val" id="kAlarms">0</div></div>
+    <div class="kpi glass" style="--a:#8b5cf6"><div class="ico">🎯</div><div class="lbl">OCR Accuracy</div><div class="val" id="kAcc">0%</div></div>
+  </div>
+
+  <h2><span class="rn">I</span>CAMERA CONSOLE — LIVE</h2>
+  <div class="console glass" id="console"></div>
+
+  <h2><span class="rn">II</span>DATA FLOW</h2>
+  <div class="flow glass" id="flow"></div>
+
+  <h2><span class="rn">III</span>LIVE CONVEYOR LINE</h2>
+  <div class="line-card glass">
+    <div class="conveyor" id="conveyor">
+      <div class="zone z-cam"  style="left:2%;width:18%">📷 LIFT-1 · FRONT + REAR</div>
+      <div class="zone z-cam2" style="left:23%;width:18%">📷 LIFT-2 · FRONT + REAR</div>
+      <div class="zone z-ocr"  style="left:45%;width:14%">🖥️ OCR + HEAT CHECK</div>
+      <div class="zone z-fur"  style="left:63%;width:16%">🔥 FURNACE-1</div>
+      <div class="zone z-fur"  style="left:82%;width:16%">🔥 FURNACE-2</div>
+      <div class="belt"></div>
+    </div>
+    <div class="dir">X DIRECTION — CONVEYOR MOVEMENT ➜ · BLOOM 6 m · 350 mm DEPTH · HEAT AREA 350 × 250 mm</div>
+  </div>
+
+  <h2><span class="rn">IV</span>FURNACE &amp; GATE TRACKING</h2>
+  <div class="grid4">
+    <div class="furnace">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="fn">🔥 FURNACE-1</span><span class="badge b-green">AVAILABLE</span></div>
+      <div class="gates"><div class="gate">GATE A<b id="f1a">0</b>ENTRIES</div><div class="gate">GATE B<b id="f1b">0</b>ENTRIES</div></div>
+    </div>
+    <div class="furnace">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="fn">🔥 FURNACE-2</span><span class="badge b-green">AVAILABLE</span></div>
+      <div class="gates"><div class="gate">GATE A<b id="f2a">0</b>ENTRIES</div><div class="gate">GATE B<b id="f2b">0</b>ENTRIES</div></div>
+    </div>
+    <div class="card glass">
+      <h3>📷 CAMERA HEALTH</h3>
+      <div class="health" id="health"></div>
+    </div>
+  </div>
+
+  <h2><span class="rn">V</span>RECENT BLOOMS</h2>
+  <div class="grid2">
+    <div class="card glass">
+      <div class="search"><input id="q" placeholder="🔍  Search heat number or serial no…"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Serial No.</th><th>Heat No.</th><th>OCR Confidence</th><th>Heat DB</th><th>Furnace / Gate</th><th>Time</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card glass" style="margin-bottom:14px"><h3>🧑‍💻 MANUAL REVIEW</h3><div id="reviews"></div></div>
+      <div class="card glass"><h3>🔔 ALARMS</h3><div id="alarms"></div></div>
+    </div>
+  </div>
+
+  <h2><span class="rn">VI</span>SOFTWARE SCOPE</h2>
+  <div class="scope" id="scope"></div>
+</main>
+
+<footer>BLOOM HEAT NUMBER OCR &amp; FURNACE ENTRY TRACKING · DEMO DATA — DATABASE <b>bloom_tracking</b></footer>
+
+<script>
+const FLOW = [
+  ["⚙️","PLC Trigger","#ff6b00"], ["📷","Camera Images","#ffb703"], ["🔤","OCR","#00d4ff"], ["🗄️","Heat DB Validation","#22c55e"],
+  ["🧑‍💻","Manual Review","#ef4444"], ["🏷️","Serial No. & Archive","#8b5cf6"], ["🔥","Furnace / Gate","#ff3d00"], ["📊","Reports","#ff4d9d"]
+];
+const SCOPE = [
+  "PLC Communication and Conveyor / Lift / Diverter Interlocks",
+  "Bloom Detection and Sequence / Position Tracking",
+  "6-Camera Image Acquisition and Image-Quality Check",
+  "OCR Heat-Number Extraction and Confidence Scoring",
+  "Third-Party Database / API / SQL Validation",
+  "Mismatch / Low-Confidence Manual Review and Audit Log",
+  "Unique Serial Number Generation and Image Archive",
+  "Furnace Availability and Door / Gate Permissive Monitoring",
+  "Gate-Camera Entry Counting with Duplicate-Entry Prevention",
+  "Dashboard, Alarms, Search and Reports"
+];
+const SCOPE_COLORS = ["#ff6b00","#ffb703","#00d4ff","#22c55e","#8b5cf6","#ef4444","#ff4d9d","#ff3d00","#ffe08a","#00d4ff"];
+
+// stream: put an MJPEG/HTTP snapshot URL here to show the real camera instead of the simulation
+const CAMERAS = [
+  { id: "CAM-1F", where: "LIFT-1",    view: "FRONT VIEW",   type: "lift", slot: "L1", rear: false, color: "#ffb703", info: "8MP · 192.168.1.11", stream: "" },
+  { id: "CAM-1R", where: "LIFT-1",    view: "REAR VIEW",    type: "lift", slot: "L1", rear: true,  color: "#ffb703", info: "8MP · 192.168.1.12", stream: "" },
+  { id: "CAM-2F", where: "LIFT-2",    view: "FRONT VIEW",   type: "lift", slot: "L2", rear: false, color: "#00d4ff", info: "8MP · 192.168.1.21", stream: "" },
+  { id: "CAM-2R", where: "LIFT-2",    view: "REAR VIEW",    type: "lift", slot: "L2", rear: true,  color: "#00d4ff", info: "8MP · 192.168.1.22", stream: "" },
+  { id: "CAM-G1", where: "FURNACE-1", view: "GATE COUNTER", type: "gate", slot: "F1", furnace: 1,  color: "#ff4d6d", info: "Gate cam · 192.168.1.31", stream: "" },
+  { id: "CAM-G2", where: "FURNACE-2", view: "GATE COUNTER", type: "gate", slot: "F2", furnace: 2,  color: "#ff4d6d", info: "Gate cam · 192.168.1.32", stream: "" },
+];
+const HEATS = ["H7236", "H7237", "H7240"];
+
+// ---- demo state (replace with API calls to the MySQL backend) ----
+let serial = 120, blooms = [], reviews = [], alarms = [];
+const gates = { f1a: 0, f1b: 0, f2a: 0, f2b: 0 };
+const camState = { L1: null, L2: null, F1: null, F2: null };
+
+// ---------- static sections ----------
+document.getElementById("flow").innerHTML = FLOW.map((f, i) =>
+  `<div class="step" id="st${i}" style="--c:${f[2]}"><div class="node">${f[0]}</div>
+   <div class="n">STEP ${String(i + 1).padStart(2, "0")}</div><div class="t">${f[1]}</div></div>`).join("");
+
+document.getElementById("scope").innerHTML = SCOPE.map((s, i) =>
+  `<div class="sc glass" style="--c:${SCOPE_COLORS[i]}"><span>${i + 1}</span>${s}</div>`).join("");
+
+document.getElementById("console").innerHTML =
+  `<div class="group-lbl"><span style="--c:#ffb703">LIFT-1 · FRONT &amp; REAR</span>
+   <span style="--c:#00d4ff">LIFT-2 · FRONT &amp; REAR</span><span style="--c:#ff4d6d">FURNACE GATE COUNTERS</span></div>` +
+  CAMERAS.map((c, i) => `
+  <div class="feed" id="feed${i}" style="--c:${c.color}">
+    <div class="feed-h"><span><b>${c.id}</b> · ${c.where} — ${c.view}</span><span class="rec">● REC</span></div>
+    ${c.stream ? `<img src="${c.stream}" alt="${c.id}">` : `<canvas width="480" height="270"></canvas>`}
+    <div class="feed-f"><span>${c.info}</span><span id="ff${i}">Idle</span></div>
+  </div>`).join("");
+
+document.getElementById("health").innerHTML = CAMERAS.map(c =>
+  `<div class="cam" style="--c:${c.color}"><div><b>${c.id}</b><br><small>${c.where} · ${c.view}</small><br>
+   <span class="badge b-green">ONLINE</span></div></div>`).join("");
+
+// ---------- helpers ----------
+const pad = n => String(n).padStart(6, "0");
+const now = () => new Date().toLocaleTimeString();
+const confColor = c => c >= 90 ? "#22c55e" : c >= 75 ? "#ffb703" : "#ef4444";
+
+function newBloom() {
+  const heat = HEATS[Math.floor(Math.random() * HEATS.length)];
+  const conf = Math.round(60 + Math.random() * 40);
+  const misread = Math.random() < 0.12;
+  const read = misread ? heat.slice(0, 4) + "?" : heat;
+  const valid = !misread && conf >= 75 ? "MATCH" : misread ? "MISMATCH" : "LOW_CONFIDENCE";
+  return { sn: null, heat: read, trueHeat: heat, conf, valid, furnace: "-", time: now(), seed: Math.random() * 1e5 | 0 };
+}
+
+function placeInFurnace(b) {
+  const keys = Object.keys(gates);
+  b.gateKey = keys[Math.floor(Math.random() * keys.length)];
+  b.sn = "S/N " + pad(++serial);
+  b.furnace = `Furnace-${b.gateKey[1]} / Gate ${b.gateKey[2].toUpperCase()}`;
+}
+
+// gate camera counts the bloom when it crosses the count line (see drawGate)
+function enterFurnace(b) {
+  const slot = "F" + b.gateKey[1];
+  const prev = camState[slot];
+  if (prev && !prev.counted) gates[prev.b.gateKey]++;
+  camState[slot] = { b, t0: Date.now(), counted: false };
+}
+
+function addAlarm(sev, msg) {
+  alarms.unshift({ sev, msg, time: now() });
+  alarms = alarms.slice(0, 5);
+}
+
+function render() {
+  const matched = blooms.filter(b => b.valid === "MATCH").length;
+  document.getElementById("kScanned").textContent = blooms.length;
+  document.getElementById("kMatched").textContent = matched;
+  document.getElementById("kReview").textContent = reviews.length;
+  document.getElementById("kAlarms").textContent = alarms.filter(a => a.sev !== "i").length;
+  document.getElementById("kAcc").textContent = blooms.length ? Math.round(matched / blooms.length * 100) + "%" : "0%";
+  for (const k in gates) document.getElementById(k).textContent = gates[k];
+
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const badge = { MATCH: "b-green", MISMATCH: "b-red", LOW_CONFIDENCE: "b-orange" };
+  document.getElementById("rows").innerHTML = blooms
+    .filter(b => !q || b.heat.toLowerCase().includes(q) || (b.sn || "").toLowerCase().includes(q))
+    .slice(0, 12).map(b => `<tr>
+      <td>${b.sn || '<span class="badge b-purple">PENDING</span>'}</td>
+      <td class="hnum">${b.heat}</td>
+      <td><span class="bar"><i style="width:${b.conf}%;background:${confColor(b.conf)};color:${confColor(b.conf)}"></i></span>${b.conf}%</td>
+      <td><span class="badge ${badge[b.valid]}">${b.valid.replace("_", " ")}</span></td>
+      <td>${b.furnace}</td><td>${b.time}</td></tr>`).join("");
+
+  document.getElementById("reviews").innerHTML = reviews.length ? reviews.map((b, i) => `
+    <div class="review"><span class="hn">${b.trueHeat}</span>
+      <div style="flex:1;font-size:12px"><b>OCR read "${b.heat}"</b><br>${b.valid.replace("_", " ")} · ${b.conf}% · ${b.time}</div>
+      <button class="btn btn-g" onclick="approve(${i})">✔</button>
+      <button class="btn btn-r" onclick="reject(${i})">✖</button></div>`).join("")
+    : '<div class="empty">🎉 No pending reviews</div>';
+
+  const cls = { c: "al-c", w: "al-w", i: "al-i" };
+  document.getElementById("alarms").innerHTML = alarms.map(a =>
+    `<div class="alarm ${cls[a.sev]}"><div>${a.sev === "c" ? "🚨" : a.sev === "w" ? "⚠️" : "ℹ️"}</div>
+     <div>${a.msg}<small>${a.time}</small></div></div>`).join("") || '<div class="empty">No alarms</div>';
+}
+
+function approve(i) {
+  const b = reviews.splice(i, 1)[0];
+  b.heat = b.trueHeat; b.valid = "MATCH";
+  placeInFurnace(b);
+  enterFurnace(b);
+  addAlarm("i", `Review approved: ${b.heat} → ${b.sn}`);
+  render();
+}
+function reject(i) {
+  const b = reviews.splice(i, 1)[0];
+  addAlarm("c", `Bloom rejected by reviewer (OCR read "${b.heat}")`);
+  render();
+}
+document.getElementById("q").addEventListener("input", render);
+
+// ---------- camera simulation ----------
+function rng(seed) { return () => (seed = (seed * 9301 + 49297) % 233280) / 233280; }
+
+function drawLift(g, W, H, c, st) {
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, c.rear ? "#10131b" : "#161b26"); bg.addColorStop(1, "#05070b");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (const lx of c.rear ? [W * .75] : [W * .25, W * .75]) {
+    const lg = g.createRadialGradient(lx, 0, 4, lx, 0, H * .9);
+    lg.addColorStop(0, "rgba(255,220,150,.35)"); lg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  }
+  // lift lattice columns
+  g.strokeStyle = "#3b4252"; g.lineWidth = 3;
+  for (const x of [26, W - 46]) {
+    g.strokeRect(x, 0, 20, H);
+    for (let y = 0; y < H; y += 26) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20, y + 26); g.stroke(); }
+  }
+  if (!st) {
+    g.fillStyle = "#64748b"; g.textAlign = "center"; g.font = "600 18px Rajdhani, sans-serif";
+    g.fillText("AWAITING BLOOM", W / 2, H / 2); g.font = "13px Rajdhani, sans-serif";
+    g.fillText("PLC · LIFT IDLE", W / 2, H / 2 + 20);
+    return { txt: "Idle", cls: "" };
+  }
+  const b = st.b, age = Date.now() - st.t0, rise = Math.min(1, age / 450);
+  const s = 150, x = W / 2 - s / 2, y = H / 2 - s / 2 + 8 + (1 - rise) * H * .7;
+  const r = rng(b.seed + (c.rear ? 7 : 0));
+  // bloom end face
+  const fg = g.createLinearGradient(x, y, x + s, y + s);
+  fg.addColorStop(0, c.rear ? "#6b7280" : "#8b93a3"); fg.addColorStop(1, c.rear ? "#2d323b" : "#454c59");
+  g.fillStyle = fg; g.fillRect(x, y, s, s);
+  for (let i = 0; i < 70; i++) {
+    g.fillStyle = `rgba(${130 + r() * 60 | 0},${60 + r() * 30 | 0},30,${.12 + r() * .25})`;
+    g.beginPath(); g.arc(x + r() * s, y + r() * s, 1 + r() * 4, 0, 7); g.fill();
+  }
+  g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 3; g.strokeRect(x, y, s, s);
+  // chalk heat number
+  g.save(); g.translate(W / 2, y + s / 2); g.rotate((r() - .5) * .18);
+  g.fillStyle = "rgba(248,248,240,.93)"; g.shadowColor = "rgba(255,255,255,.5)"; g.shadowBlur = 4;
+  g.font = "bold 40px 'Segoe Print','Comic Sans MS',cursive"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(b.trueHeat, 0, 0); g.restore();
+
+  if (age < 900) {   // capture + scanning sweep
+    const sy = y + ((age / 900) * s);
+    g.fillStyle = "rgba(0,212,255,.25)"; g.fillRect(x - 12, sy - 6, s + 24, 12);
+    g.strokeStyle = "#00d4ff"; g.lineWidth = 2; g.setLineDash([8, 5]); g.strokeRect(x - 12, y - 12, s + 24, s + 24); g.setLineDash([]);
+    return { txt: "Capturing…", cls: "hot" };
+  }
+  const ok = b.valid === "MATCH", col = ok ? "#22c55e" : "#ef4444";
+  const conf = c.rear ? Math.max(50, b.conf - 3) : b.conf;
+  g.strokeStyle = col; g.lineWidth = 3; g.setLineDash([10, 5]); g.strokeRect(x - 12, y - 12, s + 24, s + 24); g.setLineDash([]);
+  const label = `OCR  ${b.heat}  ·  ${conf}%`;
+  g.font = "700 17px Rajdhani, sans-serif"; const lw = g.measureText(label).width + 18;
+  g.fillStyle = col; g.fillRect(W / 2 - lw / 2, y - 40, lw, 24);
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(label, W / 2, y - 22);
+  return { txt: `OCR <b>${b.heat}</b> (${conf}%)`, cls: ok ? "hot" : "warn" };
+}
+
+function drawGate(g, W, H, c, st) {
+  g.fillStyle = "#1a1d25"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? "#20242e" : "#1c2029"; g.fillRect(0, i * 24, W, 24); }  // refractory wall
+  const doors = [{ gn: "A", x: 40 }, { gn: "B", x: 260 }];
+  for (const d of doors) {
+    const y = 56, w = 180, h = 150;
+    const fl = .85 + Math.random() * .15;
+    const glow = g.createRadialGradient(d.x + w / 2, y + h, 8, d.x + w / 2, y + h / 2, w);
+    glow.addColorStop(0, `rgba(255,230,140,${fl})`); glow.addColorStop(.45, "#ff7a00"); glow.addColorStop(1, "#5a1206");
+    g.fillStyle = glow; g.fillRect(d.x, y, w, h);
+    g.strokeStyle = "#8b93a3"; g.lineWidth = 4; g.strokeRect(d.x, y, w, h);
+    g.fillStyle = "#fff"; g.font = "700 15px Rajdhani, sans-serif"; g.textAlign = "center";
+    g.fillText("GATE " + d.gn, d.x + w / 2, y - 10);
+    // count line
+    g.setLineDash([7, 5]); g.strokeStyle = "#4ade80"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(d.x - 6, y + h - 24); g.lineTo(d.x + w + 6, y + h - 24); g.stroke(); g.setLineDash([]);
+    // counter
+    const n = gates["f" + c.furnace + d.gn.toLowerCase()];
+    g.fillStyle = "rgba(0,0,0,.7)"; g.fillRect(d.x + w / 2 - 46, y + h + 10, 92, 30);
+    g.fillStyle = "#ffe08a"; g.font = "700 20px Rajdhani, sans-serif"; g.fillText("COUNT " + n, d.x + w / 2, y + h + 32);
+  }
+  if (!st) return { txt: `A: <b>${gates["f" + c.furnace + "a"]}</b> · B: <b>${gates["f" + c.furnace + "b"]}</b>`, cls: "" };
+
+  const p = Math.min(1, (Date.now() - st.t0) / 2000);
+  const gn = st.b.gateKey[2].toUpperCase(), d = doors[gn === "A" ? 0 : 1];
+  const cx = d.x + 90, bw = 130 * (1 - p * .6), bh = 44 * (1 - p * .6), by = 262 - p * 140;
+  g.globalAlpha = p > .85 ? (1 - p) / .15 : 1;
+  const bgr = g.createLinearGradient(0, by - bh / 2, 0, by + bh / 2);
+  bgr.addColorStop(0, "#a3acbd"); bgr.addColorStop(1, "#4b5363");
+  g.fillStyle = bgr; g.fillRect(cx - bw / 2, by - bh / 2, bw, bh);
+  g.fillStyle = "#fff"; g.font = `700 ${16 * (1 - p * .5)}px Rajdhani, sans-serif`; g.fillText(st.b.heat, cx, by + 5);
+  g.globalAlpha = 1;
+  if (p >= .55 && !st.counted) { st.counted = true; gates[st.b.gateKey]++; render(); }
+  if (st.counted && p < 1) {
+    g.fillStyle = "#22c55e"; g.font = "800 26px Rajdhani, sans-serif"; g.fillText("+1 ENTRY", cx, 40);
+  }
+  if (p >= 1) camState[c.slot] = null;
+  return { txt: `Gate ${gn} · <b>${st.b.heat}</b> ${st.counted ? "counted ✔" : "entering…"}`, cls: "hot" };
+}
+
+function hud(g, W, H, c) {
+  for (let y = 0; y < H; y += 3) { g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(0, y, W, 1); }   // scanlines
+  g.strokeStyle = c.color; g.lineWidth = 3; const L = 22, m = 8;
+  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, dx, dy]) => {
+    g.beginPath(); g.moveTo(x, y + dy * L); g.lineTo(x, y); g.lineTo(x + dx * L, y); g.stroke();
+  });
+  g.font = "600 13px Rajdhani, sans-serif"; g.fillStyle = "rgba(255,255,255,.85)";
+  g.textAlign = "left"; g.fillText(c.id + " · " + c.view, 16, H - 16);
+  g.textAlign = "right"; g.fillText(new Date().toLocaleTimeString(), W - 16, H - 16);
+}
+
+const feeds = CAMERAS.map((c, i) => ({ c, cv: document.querySelector(`#feed${i} canvas`), el: document.getElementById("feed" + i), ff: document.getElementById("ff" + i) }));
+function drawCams() {
+  for (const f of feeds) {
+    if (!f.cv) continue;
+    const g = f.cv.getContext("2d"), W = f.cv.width, H = f.cv.height;
+    const st = camState[f.c.slot];
+    const res = f.c.type === "lift" ? drawLift(g, W, H, f.c, st) : drawGate(g, W, H, f.c, st);
+    hud(g, W, H, f.c);
+    f.el.classList.toggle("hot", res.cls === "hot");
+    f.el.classList.toggle("warn", res.cls === "warn");
+    f.ff.innerHTML = res.txt;
+  }
+}
+setInterval(drawCams, 80);
+
+// ---------- conveyor + flow cycle ----------
+const conv = document.getElementById("conveyor");
+let step = 0;
+function cycle() {
+  document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("active", i === step));
+  step = (step + 1) % FLOW.length;
+  if (step !== 1) return;
+
+  const b = newBloom();
+  const el = document.createElement("div");
+  el.className = "bloom"; el.textContent = "BLOOM"; el.style.left = "3%";
+  conv.appendChild(el);
+  camState.L1 = { b, t0: Date.now() };
+  setTimeout(() => { camState.L1 = null; camState.L2 = { b, t0: Date.now() }; el.style.left = "25%"; }, 1600);
+  setTimeout(() => { camState.L2 = null; el.style.left = "47%"; }, 3200);
+  setTimeout(() => {
+    el.textContent = b.heat;
+    blooms.unshift(b);
+    if (b.valid === "MATCH") {
+      el.classList.add("ok");
+      placeInFurnace(b);
+      setTimeout(() => { el.style.left = b.gateKey[1] === "1" ? "65%" : "84%"; }, 700);
+      setTimeout(() => enterFurnace(b), 1700);
+    } else {
+      el.classList.add("bad");
+      reviews.push(b);
+      addAlarm("w", `${b.valid === "MISMATCH" ? "Heat mismatch" : "Low OCR confidence"}: read "${b.heat}" (${b.conf}%)`);
+    }
+    render();
+    setTimeout(() => el.remove(), 3200);
+  }, 4200);
+}
+setInterval(cycle, 800);
+
+// ---------- floating embers background ----------
+const ec = document.getElementById("embers"), eg = ec.getContext("2d");
+let embers = [];
+function sizeEmbers() { ec.width = innerWidth; ec.height = innerHeight; }
+sizeEmbers(); addEventListener("resize", sizeEmbers);
+for (let i = 0; i < 70; i++) embers.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 2.2, v: .3 + Math.random() * 1, w: Math.random() * 6 });
+(function tick() {
+  eg.clearRect(0, 0, ec.width, ec.height);
+  for (const e of embers) {
+    e.y -= e.v; e.w += .02; e.x += Math.sin(e.w) * .4;
+    if (e.y < -10) { e.y = ec.height + 10; e.x = Math.random() * ec.width; }
+    const a = Math.min(1, e.y / ec.height + .2);
+    eg.beginPath(); eg.arc(e.x, e.y, e.r, 0, 7);
+    eg.fillStyle = `rgba(255,${120 + (e.r * 40 | 0)},0,${a * .7})`;
+    eg.shadowColor = "#ff6b00"; eg.shadowBlur = 8; eg.fill();
+  }
+  requestAnimationFrame(tick);
+})();
+
+// seed rows so the page isn't empty on load
+for (let i = 0; i < 6; i++) {
+  const b = newBloom(); b.valid = "MATCH"; b.heat = b.trueHeat;
+  placeInFurnace(b); gates[b.gateKey]++; blooms.unshift(b);
+}
+addAlarm("i", "System started · 6 cameras online · PLC connected");
+render();
+setInterval(() => document.getElementById("clock").textContent = "🕒 " + new Date().toLocaleString(), 1000);
+</script>
+</body>
+</html>

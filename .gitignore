@@ -3,3 +3,7 @@ __pycache__/
 
 # Public MNIST/EMNIST data: train_chalk.py downloads it again (files over GitHub 100 MB limit)
 training/mnist/
+
+# Over GitHub 100 MB limit: download again (ultralytics fetches them)
+models/FastSAM-x.pt
+models/mobileclip_blt.ts

@@ -1,0 +1,19 @@
+{
+  "theme": "Industrial",
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "",
+    "database": "bloom_tracking"
+  },
+  "fullscreen": false,
+  "cameras": [
+    {"id": "CAM-1F", "where": "LIFT-1",    "view": "FRONT VIEW",   "type": "lift", "slot": "L1", "rear": false, "color": "#e6a447", "info": "8MP · 192.168.1.11",      "source": ""},
+    {"id": "CAM-1R", "where": "LIFT-1",    "view": "REAR VIEW",    "type": "lift", "slot": "L1", "rear": true,  "color": "#e6a447", "info": "8MP · 192.168.1.12",      "source": ""},
+    {"id": "CAM-2F", "where": "LIFT-2",    "view": "FRONT VIEW",   "type": "lift", "slot": "L2", "rear": false, "color": "#5b8def", "info": "8MP · 192.168.1.21",      "source": ""},
+    {"id": "CAM-2R", "where": "LIFT-2",    "view": "REAR VIEW",    "type": "lift", "slot": "L2", "rear": true,  "color": "#5b8def", "info": "8MP · 192.168.1.22",      "source": ""},
+    {"id": "CAM-G1", "where": "FURNACE-1", "view": "GATE COUNTER", "type": "gate", "slot": "F1", "furnace": 1,  "color": "#e27585", "info": "Gate cam · 192.168.1.31", "source": ""},
+    {"id": "CAM-G2", "where": "FURNACE-2", "view": "GATE COUNTER", "type": "gate", "slot": "F2", "furnace": 2,  "color": "#e27585", "info": "Gate cam · 192.168.1.32", "source": ""}
+  ]
+}

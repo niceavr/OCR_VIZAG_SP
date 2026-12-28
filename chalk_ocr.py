@@ -547,6 +547,7 @@ def make_offline_reader() -> Callable[[np.ndarray], List[Marking]]:
 
     if digit_reader:
         read.close_up = read_close_up
+        read.find = find_trained  # numbers with positions (1000-px photo), for bloom counting
     return read
 
 
